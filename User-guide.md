@@ -38,28 +38,27 @@ Because this is a graph database, it can only store data in the form of a `Graph
 
 Here are some of the ways you can create/open data structures.
 
-#### To save a graph in database
+#### To save a graph in the database
 ```java
-db.saveGraph("demoGraph",graph);
+db.saveGraph(graph);
 ```
 
-#### To save a tree in database
+#### To save a tree in the database
 ```java
 db.saveTree("demoTree",tree);
 ```
 
-#### To open a tree from database
+#### To open a tree from the database
 ```java
-Tree<Person> tree = db.openTree("demoTree");
+Tree<Person> tree = (Tree<Person>) db.openTree("demoTree");
 ```
 
-#### To open a graph from database
+#### To open a graph from the database
 ```java
 Graph<Person> graph = db.openGraph("demoGraph");
 ```
 #### *NOTE*
-- If it was a `SimpleGrpah` you need to cast into it.
-- You need to save them again after modifying the graph or tree.
+- It could be either a `SimpleGraph` or `RelationalGraph`. 
 
 
 ## 📝Writing/Updating data in the database
@@ -67,35 +66,37 @@ To write data to a database, first, structure it in a `Tree` or a `Graph`.
 
 **Graph**
 ```java
-Graph<Person> = new RelationalGraph<>();
+RelationalGraph<Person> graph = new RelationalGraph<>();
 ...
 ...
 ...
-db.saveGraph("familyGraph",graph);
+db.saveGraph(graph);  // or graph.commit(db)
 ```
 or with **Tree**
 ```java
-Tree<Person> graph = new Tree<>(root);
+Tree<Person> tree = new Tree<>(root);
 ...
 ...
 ...
-db.saveTree("familyTree",graph);
+db.saveTree("familyTree",tree);
 ```
 
 #### The better approach
 ```java
-Graph<Person> graph = db.createOrOpenGraph("familyTree",new RelationalGraph<>());
+var initialGraph = new RelationalGraph<Person>();
+...  // setting up graph for the first time
+RelationalGraph<Person> graph = db.createOrOpenGraph("familyTree",initialGraph);
 ... // update the graph
 ... // remove or insert some data
-db.saveGraph("familyGraph",graph); // then again save it
+db.saveGraph(graph); // then again save it
 ```
-In this example, the database will automatically create the graph if it is not already there. 
+In this example, the database will create the graph (_initialGraph_) if it is not already there. 
 
 The same is for `Tree` also.
 
 
 ## ✅That's all
-That's all that you need to know about this database.  If you have any doubt, please see the [issues](). 
+That's all that you need to know about this database.  If you have any doubts, please see the [issues](). 
 
 Thank you,
 have a nice day :-)
