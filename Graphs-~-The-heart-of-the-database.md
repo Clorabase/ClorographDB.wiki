@@ -62,9 +62,10 @@ This will create a graph like this,
 ![image](https://user-images.githubusercontent.com/65817230/172332980-4c67a30e-3a38-414d-b63b-ff0a91651549.png)
 
 You can see the `Person` class code [here](https://github.com/ErrorxCode/ClorographDB/blob/main/example/Person.java)
+Here, we are using perosn name as their ID too.
 
-## Traversing a graph / iterating
-We have already learnt to create graphs, it's now time to travel through them. Fortunately, you don't manually have to wright a algorithm to do so. It had been already done by us. You have to use the conventional method.
+## Traversing a graph/iterating
+We have already learnt to create graphs, it's now time to travel through them. Fortunately, you don't manually have to write an algorithm to do so. It had been already done by us. You have to use the conventional method.
 For example,
 
 *Tip: You can **cast every object in the array** to the type of data stored i.e `Person` in this case.*
@@ -72,11 +73,11 @@ For example,
 #### To search for a person with age < 20
 ```java
 Object[] results = graph.search(person -> person.age < 20);  
-for (Object user : results)  
+for (Object user: results)  
     System.out.println(user);
 ```
 
-#### To search for a person with name 'Alice`
+#### To search for a person with the name 'Alice`
 ```java
 Object[] results = graph.search(person -> person.name.equal("Alice"));  
 System.out.println(results[0])
@@ -84,17 +85,17 @@ System.out.println(results[0])
 
 #### To get adjacent nodes of a node
 ```java
-List<Person> neighbours = graph.getAdjacentVertices(new Person("Alice",12));  
+List<Person> neighbours = graph.getAdjacentVertices("Alice");  
 // or  
-List<Person> neighbours = graph.getAdjacentVertices(graph.getDataById("Alice"));
+List<Person> neighbours = graph.getAdjacentVertices("Bob");
 ```
-The `graph.getDataById("Alice")` will return the same `Person` object that is flying in the graph somewhere. **Here,** "Alice" is the id of the `Person` returned by [getId()](https://github.com/ErrorxCode/ClorographDB/blob/main/example/Person.java#L40) method of `Savable` class.
+**Here,** "Alice" is the id of the `Person` returned by [getId()](https://github.com/ErrorxCode/ClorographDB/blob/main/example/Person.java#L40) method of the `Savable` class.
 
 
-#### Some more method's
-- `boolean hasEdge = graph.hasEdge(alice,bob)`  check if relation exists between two nodes.  
-- `boolean exist = graph.hasVertex(steve);` check if graph containt the person
-- `Person bob = graph.getDataById("Bob")` to get the data object form it's id.
+#### Some more methods
+- `boolean hasEdge = graph.hasEdge("Alice","Bob")`  check if a relation exists between two nodes.  
+- `boolean exist = graph.hasVertex("Steve");` check if the graph contains the person
+- `List<Person> objs = (List<Person>) graph.getAllVertices()` to get the data object from its id.
 
 Every method of the `Graph` take the data object as the argument. But you might not always have the data, especially when you opened the graph from the database. So you can *get the data by its id* using this method and then can pass this in the methods.
 
