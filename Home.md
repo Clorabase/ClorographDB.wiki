@@ -4,4 +4,4 @@ Welcome to the ClorographDB wiki!
 
 1. [Graph](wiki/graphs)
 2. [Trees](wiki/trees)
-3. [Database guide](wiki/guide)
+3. [Database guide](wiki/user-guide)
